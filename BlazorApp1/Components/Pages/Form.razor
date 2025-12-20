@@ -23,11 +23,34 @@
     private bool goorbali;
     private bool karamoozali;
 
+    private readonly string createTableSql = @"
+        CREATE TABLE IF NOT EXISTS Favorites (
+          Id INTEGER PRIMARY KEY AUTOINCREMENT,
+          Goorbali INTEGER NOT NULL,
+          Karamoozali INTEGER NOT NULL
+        );";
+
+    private readonly string insertSql = @"
+        INSERT INTO Favorites (Goorbali, Karamoozali)
+        VALUES (@goorbali, @karamoozali);";
+
     private void HandleValidSubmit()
     {
         using var connection = new SqliteConnection(
-            "Data Source=D:/dotNet projects/BlazorApp1/BlazorApp1/testDataBase.db"
+            "Data Source=D:\\dotNet projects\\BlazorApp1\\BlazorApp1\\testDataBase.db"
         );
-		connection.Open();
+        connection.Open();
+
+        // Ensure table exists first
+        using (var cmd = new SqliteCommand(createTableSql, connection))
+        {
+            cmd.ExecuteNonQuery();
+        }
+
+        // Then insert
+        using var insertCmd = new SqliteCommand(insertSql, connection);
+        insertCmd.Parameters.AddWithValue("@goorbali", goorbali ? 1 : 0);
+        insertCmd.Parameters.AddWithValue("@karamoozali", karamoozali ? 1 : 0);
+        insertCmd.ExecuteNonQuery();
     }
 }
