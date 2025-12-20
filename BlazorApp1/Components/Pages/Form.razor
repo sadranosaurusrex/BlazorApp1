@@ -1,0 +1,33 @@
+﻿@page "/form"
+@rendermode InteractiveServer
+
+<h1>Form</h1>
+
+<EditForm Model="this" OnValidSubmit="HandleValidSubmit">
+    <label>
+        <input type="checkbox" @bind="goorbali" />
+        Favorite goorba
+    </label>
+    <br />
+
+    <label>
+        <input type="checkbox" @bind="karamoozali" />
+        Favorite karamooz
+    </label>
+    <br /><br />
+
+    <button type="submit">Submit</button>
+</EditForm>
+
+@code {
+    private bool goorbali;
+    private bool karamoozali;
+
+    private void HandleValidSubmit()
+    {
+        using var connection = new SqliteConnection(
+            "Data Source=D:/dotNet projects/BlazorApp1/BlazorApp1/testDataBase.db"
+        );
+		connection.Open();
+    }
+}
