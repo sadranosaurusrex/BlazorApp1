@@ -41,13 +41,13 @@
         );
         connection.Open();
 
-        // Ensure table exists first
         using (var cmd = new SqliteCommand(createTableSql, connection))
         {
             cmd.ExecuteNonQuery();
         }
 
-        // Then insert
+        Console.WriteLine($"Inserting: Goorbali={goorbali}, Karamoozali={karamoozali}");
+
         using var insertCmd = new SqliteCommand(insertSql, connection);
         insertCmd.Parameters.AddWithValue("@goorbali", goorbali ? 1 : 0);
         insertCmd.Parameters.AddWithValue("@karamoozali", karamoozali ? 1 : 0);
