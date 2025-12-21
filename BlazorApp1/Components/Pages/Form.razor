@@ -27,7 +27,7 @@
         CREATE TABLE IF NOT EXISTS Favorites (
           Id INTEGER PRIMARY KEY AUTOINCREMENT,
           Goorbali INTEGER NOT NULL,
-          Karamoozali INTEGER NOT NULL
+          Karamoozali INTEGER
         );";
 
     private readonly string insertSql = @"
@@ -50,7 +50,7 @@
 
         using var insertCmd = new SqliteCommand(insertSql, connection);
         insertCmd.Parameters.AddWithValue("@goorbali", goorbali ? 1 : 0);
-        insertCmd.Parameters.AddWithValue("@karamoozali", karamoozali ? 1 : 0);
+        // insertCmd.Parameters.AddWithValue("@karamoozali", karamoozali ? 1 : 0);
         insertCmd.ExecuteNonQuery();
     }
 }
